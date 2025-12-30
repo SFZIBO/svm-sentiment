@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analis Sentimen Skincare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💄 Analisis Sentimen Ulasan Skincare</h1>
+            <p>Masukkan ulasan produk skincare Anda untuk mengetahui sentimen (Positif/Negatif)</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <textarea id="review-input" placeholder="Contoh: 'Aku suka banget sama ini. Cuma ini cleanser yang cocok buat aku...'" rows="6"></textarea>
+                <button id="analyze-btn">Analisis Sentimen</button>
+                <p class="hint">💡 Tips: Tulis ulasan lengkap seperti yang Anda tulis di e-commerce atau media sosial</p>
+            </div>
+
+            <div class="result-section" id="result-section">
+                <div class="loader" id="loader"></div>
+                
+                <div class="sentiment-box" id="sentiment-box">
+                    <div class="sentiment-indicator" id="sentiment-indicator"></div>
+                    <h2 id="sentiment-text">Menunggu analisis...</h2>
+                    <p class="confidence" id="confidence">Kepercayaan: -%</p>
+                </div>
+
+                <div class="highlights" id="highlights">
+                    <div class="highlight positive">
+                        <h3>Kata Kunci Positif</h3>
+                        <div id="positive-keywords" class="keywords">-</div>
+                    </div>
+                    <div class="highlight negative">
+                        <h3>Kata Kunci Negatif</h3>
+                        <div id="negative-keywords" class="keywords">-</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="sentiment-chart"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2025 Analisis Sentimen Skincare | Model SVM dengan TF-IDF</p>
+            <p class="disclaimer">Catatan: Hasil analisis bersifat prediksi berdasarkan model machine learning</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
